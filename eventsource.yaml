@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: EventSource
+metadata:
+  name: github-listener
+  namespace: argo-events
+spec:
+  service:
+    ports:
+      - port: 12000
+        targetPort: 12000
+  github:
+    workshop-repo:
+      repositories:
+        - owner: "jojo-saritrat"
+          names:
+            - "vibe-01"
+      events:
+        - push
+      # โครงสร้าง Webhook ที่ถูกต้องต้องถูกครอบแบบนี้
+      webhook:
+        endpoint: /webhook
+        port: "12000"
+        method: POST
+      insecure: true
+      active: true
+      webhookSecret:
+        name: github-secret
+        key: secret

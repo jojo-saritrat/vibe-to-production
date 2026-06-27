@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vibe-01-app
+  namespace: argocd
+spec:
+  project: default
+  # 1. เป้าหมายที่ต้องจับตาดู (Source of Truth)
+  source:
+    repoURL: 'git@github.com:jojo-saritrat/vibe-k8s-manifest.git'
+    path: ./
+    targetRevision: HEAD # เล็งที่กิ่งหลักเสมอ
+    # directory:
+    #   recurse: true
+  # 2. ปลายทางที่จะเอาไปวาง (Destination)
+  destination:
+    server: 'https://kubernetes.default.svc' # รันใน Cluster ตัวเอง
+    namespace: default
+  # 3. นโยบายการอัปเดต (Sync Policy)
+  syncPolicy:
+    automated:
+      prune: true # ลบของเก่าทิ้งถ้าใน Git ถูกลบ
+      selfHeal: true # ถ้ามีคนแอบไปแก้ K8s ตรงๆ ให้แก้กลับตาม Git ทันที
