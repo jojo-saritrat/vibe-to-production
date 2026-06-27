@@ -14,11 +14,11 @@
 
 ### Repos ที่เกี่ยวข้อง
 
-| Repo | เนื้อหา |
-|------|---------|
-| `vibe-01` | แอป (HTML + Dockerfile) — **trigger point** |
-| `vibe-k8s-manifest` | Kubernetes manifest (Deployment, Service) — **source of truth สำหรับ deploy** |
-| `vibe-to-production` | คู่มือ + manifest ทั้งหมด (install, pipeline, argocd) |
+|Link| Repo | เนื้อหา |
+|------|------|---------|
+|[Link](https://github.com/jojo-saritrat/vibe-01)| `vibe-01` | แอป (HTML + Dockerfile) — **trigger point** |
+|[Link](https://github.com/jojo-saritrat/vibe-k8s-manifest)| `vibe-k8s-manifest` | Kubernetes manifest (Deployment, Service) — **source of truth สำหรับ deploy** |
+|เราอยู่ที่นี่| `vibe-to-production` | คู่มือ + manifest ทั้งหมด (install, pipeline, argocd) |
 
 ---
 
